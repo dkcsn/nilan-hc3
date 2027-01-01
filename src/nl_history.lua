@@ -17,5 +17,5 @@ function QuickApp:sample(s)
     if age < DAY and (age < FINE or not last or p[1] - last[1] >= STEP - 30) then keep[#keep + 1] = p end
   end
   self.history = keep
-  if not self.demo and now - (self.historySaved or 0) >= 300 then self.historySaved = now self:internalStorageSet("history", keep, true) end
+  if not self.demo and now - (self.historySaved or 0) >= 110 then self.historySaved = now self:internalStorageSet("history", keep, true) end
 end

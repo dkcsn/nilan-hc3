@@ -31,6 +31,7 @@ local T = {
   humidity = "Humidity|Luftfugtighed|Luftfuktighet|Luftfuktighet|Luftfeuchte|Wilgotność", co2 = "CO₂|CO₂|CO₂|CO₂|CO₂|CO₂", recovery = "heat recovery|varmegenvinding|värmeåtervinning|varmegjenvinning|Wärmerückgewinnung|odzysk ciepła", bypass_open = "bypass open|bypass åben|bypass öppen|bypass åpen|Bypass offen|bypass otwarty",
   filter = "Filter|Filter|Filter|Filter|Filter|Filtr",
   graph = "Show|Vis|Visa|Vis|Anzeigen|Pokaż", temperatures = "Temperatures|Temperaturer|Temperaturer|Temperaturer|Temperaturen|Temperatury", last = "Last {1} hours|Seneste {1} timer|Senaste {1} timmarna|Siste {1} timer|Letzte {1} Stunden|Ostatnie {1} godz.",
+  last_min = "Last {1} min|Seneste {1} min|Senaste {1} min|Siste {1} min|Letzte {1} Min.|Ostatnie {1} min",
   graph_wait = "No measurements yet|Ingen målinger endnu|Inga mätningar ännu|Ingen målinger ennå|Noch keine Messwerte|Brak pomiarów",
   -- filter and alarms
   filter_left = "{1} days left|{1} dage tilbage|{1} dagar kvar|{1} dager igjen|noch {1} Tage|zostało {1} dni", filter_now = "Time to change the filter|Tid til filterskift|Dags att byta filter|På tide å bytte filter|Filter jetzt wechseln|Czas wymienić filtr", filter_guard = "Monitored by the pressure guard|Overvåges af trykvagten|Övervakas av tryckvakten|Overvåkes av trykkvakten|Druckwächter überwacht|Nadzoruje czujnik ciśnienia",

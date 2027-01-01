@@ -126,24 +126,27 @@ function A.graph(h, what)
   local lo, hi, n
   for _, p in ipairs(h) do for _, s in ipairs(series) do local v = tonumber(p[s[1]]) if v then lo, hi, n = math.min(lo or v, v), math.max(hi or v, v), (n or 0) + 1 end end end
   if not n then return img(frame(110, b .. txt(32, 82, 18, GREY, t("graph_wait"), { w = 560 }))) end
-  -- the time axis follows the age of the data, so a new graph fills the card from the start
-  local now, hours = os.time(), 24
-  for _, k in ipairs({ 2, 6, 12 }) do if now - h[1][1] <= k * 3600 then hours = k break end end
-  b = b .. txt(608, 46, 15, GREY, t("last", hours), { a = "end" })
+  -- the time axis starts at the first measurement, so the lines always fill the card
+  local now, first = os.time(), nil
+  for _, p in ipairs(h) do for _, s in ipairs(series) do if tonumber(p[s[1]]) then first = math.min(first or p[1], p[1]) end end end
+  local span = math.max(600, math.min(86400, now - first)) -- seconds
+  b = b .. txt(608, 46, 15, GREY, span < 7200 and t("last_min", math.floor(span / 60 + 0.5)) or t("last", math.floor(span / 3600 + 0.5)), { a = "end" })
   local step
   for _, k in ipairs({ 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000 }) do if (hi - lo) / k <= 4 then step = k break end end
   step = step or 1000
   lo, hi = math.floor(lo / step) * step, math.ceil(hi / step) * step
   if hi == lo then hi = lo + step end
   local X0, X1, Y0, Y1 = 62, 520, 84, 282
-  local function px(at) return X1 - (now - at) / (hours * 3600) * (X1 - X0) end
+  local function px(at) return X1 - (now - at) / span * (X1 - X0) end
   local function py(v) return Y1 - (v - lo) / (hi - lo) * (Y1 - Y0) end
   for v = lo, hi, step do b = b .. string.format('<path d="M%d %.1fH%d" stroke="%s" stroke-width="1"/>', X0, py(v), X1, LINE) .. txt(X0 - 10, py(v) + 5, 13, GREY, math.floor(v), { a = "end" }) end
+  local every = 360 -- minutes between the times below the graph: at most six of them
+  for _, k in ipairs({ 2, 5, 10, 15, 30, 60, 120, 180 }) do if span / 60 / k <= 6 then every = k break end end
+  local jump = math.min(every, 30) * 60
   local d = os.date("*t", now)
-  for i = 0, hours * 2 do -- every 30 minutes, 1, 2 or 6 hours
-    local at = now - (d.min % 30 * 60 + d.sec) - i * 1800
+  for at = now - (d.min * 60 + d.sec) % jump, now - span, -jump do
     local m = os.date("*t", at)
-    if (m.hour * 60 + m.min) % (({ [2] = 30, [6] = 60, [12] = 120 })[hours] or 360) == 0 and px(at) > X0 + 12 and px(at) < X1 - 12 then b = b .. txt(px(at), 306, 13, GREY, string.format("%02d:%02d", m.hour, m.min), { a = "middle" }) end
+    if (m.hour * 60 + m.min) % every == 0 and px(at) > X0 + 12 and px(at) < X1 - 12 then b = b .. txt(px(at), 306, 13, GREY, string.format("%02d:%02d", m.hour, m.min), { a = "middle" }) end
   end
   local ends = {}
   for _, s in ipairs(series) do

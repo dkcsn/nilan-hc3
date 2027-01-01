@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2027-01-01
+
+- The graph starts at the first measurement, so the lines always fill the card. Before, a new graph was squeezed into the right edge
+- Measurements are saved every 2 minutes instead of 5, so a restart loses less
+
 ## 1.0.1 - 2027-01-01
 
 - The open tab and the chosen fan level are shown with a colour instead of a dot, so buttons keep the same size

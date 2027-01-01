@@ -37,6 +37,15 @@ function QuickApp:onInit()
       t:expect(now - self.history[1][1] > 23.5 * 3600, "and covers a day")
       self.history = {} self:sample({ extract = 21, supply = 20, outside = 5 })
       t:expect(NL.art.graph(self.history, "temp"):find("21%2C0", 1, true), "graph from the first measurement")
+      for _, minutes in ipairs({ 1, 3, 10, 24, 50, 119, 121, 200, 400, 800, 1200, 1439 }) do -- at every age the lines fill the card
+        local list = {}
+        for i = minutes, 0, -1 do list[#list + 1] = { now - i * 60, 21, 20, 5, 40, 600 } end
+        local svg = NL.art.graph(list, "temp"):gsub("%%(%x%x)", function(c) return string.char(tonumber(c, 16)) end)
+        local x, times = tonumber(svg:match('d="M([%d.]+) [%d.]+L')), 0
+        for _ in svg:gmatch(">%d%d:%d%d<") do times = times + 1 end
+        if minutes >= 10 and (x < 61 or x > 64) then t:expect(false, "line starts at " .. tostring(x) .. " after " .. minutes .. " min") end
+        if times > 7 or (minutes >= 10 and times < 2) then t:expect(false, times .. " times on the axis after " .. minutes .. " min") end
+      end
       os.time, self.history = clock, keep
       self:uiPress({ elementName = "big" }) -- home page: boost row
       t:assert_eq(self.active.big, "btnBoost", "shared row shows the right control")
