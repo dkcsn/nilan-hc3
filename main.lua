@@ -36,7 +36,7 @@
 --%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the nl_* files.
-NL.VERSION = "1.0.0"
+NL.VERSION = "1.0.1"
 local POLL = 15 -- seconds. The gateway forgets a connection after about 20 s of silence, so this also keeps it open.
 
 local function defaults() local w = {} for _, c in ipairs(NL.CHILDREN) do if c.on then w[c.key] = true end end return w end

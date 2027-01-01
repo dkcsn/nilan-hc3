@@ -32,6 +32,10 @@ function QuickApp:put(id, prop, v)
   self.view[k] = v
   self:updateView(id, prop, v)
 end
+-- The chosen button gets another colour; its text and size stay the same. HC3 shows "color" as the button's background.
+-- This tone is readable with the dark text of the light theme and the light text of the dark theme.
+local CHOSEN = "#0f8a7e"
+function QuickApp:mark(id, on) self:put(id, "color", on and CHOSEN or "") end
 function QuickApp:say(text, bad)
   local function line(v)
     self:put("msg", "text", v == "" and " " or v)
@@ -102,9 +106,9 @@ function QuickApp:renderMain(show, t)
   local s, m = self.unit.state, self.unit.model
   local sub, warn = self:headline()
   self:put("hero", "text", NL.art.hero(s, { name = "Nilan " .. m.name, sub = sub, warn = warn, pending = self.pending, demo = self.demo, offline = not self.online }))
-  for _, p in ipairs({ { "tabHome", "home" }, { "tabTrend", "trend" }, { "tabCare", "care" }, { "tabSetup", "setup" } }) do self:put(p[1], "text", (self.tab == p[2] and "● " or "") .. t("tab_" .. p[2])) end
+  for _, p in ipairs({ { "tabHome", "home" }, { "tabTrend", "trend" }, { "tabCare", "care" }, { "tabSetup", "setup" } }) do self:put(p[1], "text", t("tab_" .. p[2])) self:mark(p[1], self.tab == p[2]) end
   if self.tab == "home" then
-    for i = 1, 4 do self:put("level" .. i, "text", (s.level == i and not self.boost and "● " or "") .. t("step", i)) end
+    for i = 1, 4 do self:put("level" .. i, "text", t("step", i)) self:mark("level" .. i, s.level == i and not self.boost) end
     self:put("btnBoost", "text", "💨 " .. (self.boost and t("boost_stop", self:boostLeft()) or t("boost", self.boostMinutes)))
     self:put("tempDown", "text", "➖ " .. t("target"))
     self:put("tempUp", "text", "➕ " .. t("target"))

@@ -22,6 +22,10 @@ function QuickApp:onInit()
       t:assert_eq({ self.page, self.online, self.unit.model.name }, { "main", true, "Comfort" }, "demo runs")
       for _, tab in ipairs({ "tabTrend", "tabCare", "tabSetup", "tabHome" }) do for _, l in ipairs(NL.LANGS) do NL.lang = l[1] self:uiTab({ elementName = tab }) end end
       NL.lang = "da"
+      self:uiTab({ elementName = "tabHome" })
+      t:expect(view("tabHome", "color") ~= "" and view("tabCare", "color") == "", "only the open tab is coloured")
+      t:expect(view("level2", "color") ~= "" and view("level3", "color") == "", "only the chosen level is coloured")
+      t:assert_eq({ view("tabHome", "text"), view("level2", "text") }, { NL.t("tab_home"), NL.t("step", 2) }, "button text does not change")
       for _, g in ipairs({ "humidity", "co2", "temp" }) do t:expect(#NL.art.graph(self.history, g) > 1500, "graph " .. g) end
       local m = {} -- three days, one change per 15 s
       local keep, clock = self.history, os.time

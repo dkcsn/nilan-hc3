@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+- The open tab and the chosen fan level are shown with a colour instead of a dot, so buttons keep the same size
+
 ## 1.0.0 - 2027-01-01
 
 First release. Tested with a Nilan Comfort (CTS602); other controllers are not tested yet.
