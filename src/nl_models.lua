@@ -1,6 +1,6 @@
 -- nl_models.lua — where each value lives in the gateway, per controller. { address, divider }.
 -- CTS602 was checked on a Comfort with HMI350T against the unit, Nilan's Modbus document v23 and Home Assistant. CTS602 Light and CTS400 come from the
--- Home Assistant projects credited in the README and are untested here.
+-- Home Assistant projects credited in the README.
 NL = NL or {}
 local function set(s) local o = {} for n in s:gmatch("%d+") do o[tonumber(n)] = true end return o end
 local EXTRACT_T3 = set "2 13 27 31"

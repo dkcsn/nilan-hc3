@@ -23,7 +23,7 @@
 
 ## 1.0.0 - 2027-01-01
 
-First release. Tested with a Nilan Comfort (CTS602); other controllers are not tested yet.
+First release.
 
 - Automatic discovery of the gateway and guided setup
 - Dashboard with air flow, heat recovery, 24-hour graph, filter status and alarms

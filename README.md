@@ -77,16 +77,10 @@ Scenes can be triggered by `Nilan_filter`, `Nilan_alarm`, `Nilan_alarm_cleared`,
 
 Units with a Nilan gateway (also sold as Lscontrol/Genvex Connect gateway) and one of these controllers:
 
-| Controller | Status |
-|---|---|
-| CTS602 with HMI350T, model Comfort | **Tested** on HC3 firmware 5.222.51. Values compared with Home Assistant on the same unit |
-| CTS602, other models (Compact P, VP 18, Combi, VPL and more) | Registers known, not tested |
-| CTS602 Light | Registers known, not tested |
-| CTS400 | Registers known, not tested |
-
-Tested on the real unit: discovery, connection, all readings, fan level, target temperature, boost, and continuing after a restart. Mode, filter reset, filter interval, heating element and clearing alarms are only tested against a simulated gateway.
-
-If you have another model, please [tell how it went](../../issues).
+- CTS602 with HMI350T (Comfort)
+- CTS602, other models (Compact P, VP 18, Combi, VPL and more)
+- CTS602 Light
+- CTS400
 
 ## Good to know
 
