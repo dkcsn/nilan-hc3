@@ -17,7 +17,7 @@ A QuickApp that brings Nilan ventilation units to Fibaro Home Center 3 (and Yubi
 - **Control.** Fan level, target temperature, auto/heating/cooling, and the heating element. Every change is read back from the unit before it is reported as done.
 - **Boost.** Highest level for 15 minutes to 4 hours, then back to the level before, also after a restart.
 - **Honest about automatics.** When the unit overrules the chosen level, for example because the air is dry, the card says so.
-- **Graph.** Temperatures, humidity and CO₂ for up to 24 hours, from the first measurement.
+- **Graph.** All four air temperatures, humidity and CO₂ for up to 24 hours, from the first measurement.
 - **Filter and alarms.** Days left, reminder interval, reset after a filter change, and alarm texts in plain language.
 - **Languages.** English, Danish, Swedish, Norwegian, German and Polish.
 - **Automation.** Child devices, scene events, and an [API](docs/API.md).
@@ -27,7 +27,7 @@ A QuickApp that brings Nilan ventilation units to Fibaro Home Center 3 (and Yubi
 
 You need a Home Center 3 and a Nilan gateway on the same network, already set up in the Nilan app.
 
-1. Download `Nilan-HC3-v1.0.3.fqa` from [Releases](../../releases/latest).
+1. Download `Nilan-HC3-v1.0.4.fqa` from [Releases](../../releases/latest).
 2. In the HC3 web interface, open **Settings → Devices → Add device → Other device → Upload file** and choose the file.
 3. Open the new *Nilan* device. It searches for the gateway by itself, first with a broadcast and then through the devices HC3 knows on the network (ARP).
 4. Choose the e-mail address you use in the Nilan app and press **Connect**. The list contains the addresses of your HC3 users. If yours is missing, enter it in the QuickApp variable `email` and save. Capital letters matter.

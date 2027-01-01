@@ -39,7 +39,7 @@ function NL.demo.history()
     local out = 4 + 4 * math.sin((h - 9) / 24 * 2 * math.pi)
     local home = (h > 6 and h < 8.5 or h > 16 and h < 22.5) and 1 or 0
     local wobble = math.sin(i / 3) * 0.1
-    o[#o + 1] = { t, 21.8 + home * 0.6 + wobble, out + (21.8 - out) * 0.9 + wobble, out, 39 + home * 6 + 2 * math.sin(i / 9), 520 + home * 260 + 40 * math.sin(i / 5) }
+    o[#o + 1] = { t, 21.8 + home * 0.6 + wobble, out + (21.8 - out) * 0.9 + wobble, out, 39 + home * 6 + 2 * math.sin(i / 9), 520 + home * 260 + 40 * math.sin(i / 5), out + (21.8 - out) * 0.12 + 1.5 + wobble }
   end
   return o
 end

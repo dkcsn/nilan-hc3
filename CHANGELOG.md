@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 - 2027-01-01
+
+- Fixed: the graph and several settings never appeared on the HC3 web page unless their tab was already open when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change. Checked on a real HC3
+- The graph also shows the exhaust temperature. That line starts when this version is installed
+- Graph type, filter interval and boost time are chosen with buttons, where the chosen one is filled
+
 ## 1.0.3 - 2027-01-01
 
 - Fixed: on the HC3 web page, a shared row could show the contents of the page before, such as a missing graph or "Clear alarm" instead of "Temperature". HC3 does not update hidden elements, so rows are now opened before their contents are sent

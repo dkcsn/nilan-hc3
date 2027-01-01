@@ -24,8 +24,8 @@ function QuickApp:onInit()
       NL.lang = "da"
       self:uiTab({ elementName = "tabHome" })
       t:expect(view("tabHome", "value") == "true" and view("tabCare", "value") == "false", "only the open tab is marked")
-      t:expect(view("level2", "value") == "true" and view("level3", "value") == "false", "only the chosen level is marked")
-      t:assert_eq({ view("tabHome", "text"), view("level2", "text") }, { NL.t("tab_home"), NL.t("step", 2) }, "button text does not change")
+      t:expect(view("level_2", "value") == "true" and view("level_3", "value") == "false", "only the chosen level is marked")
+      t:assert_eq({ view("tabHome", "text"), view("level_2", "text") }, { NL.t("tab_home"), NL.t("step", 2) }, "button text does not change")
       for _, g in ipairs({ "humidity", "co2", "temp" }) do t:expect(#NL.art.graph(self.history, g) > 1500, "graph " .. g) end
       local m = {} -- three days, one change per 15 s
       local keep, clock = self.history, os.time
@@ -37,6 +37,9 @@ function QuickApp:onInit()
       t:expect(now - self.history[1][1] > 23.5 * 3600, "and covers a day")
       self.history = {} self:sample({ extract = 21, supply = 20, outside = 5 })
       t:expect(NL.art.graph(self.history, "temp"):find("21%2C0", 1, true), "graph from the first measurement")
+      self:sample({}) now = now + 60 self:sample({ extract = 21, supply = 20, outside = 5, exhaust = 8 }) -- the first point has no exhaust, as in history from older versions
+      local four = NL.art.graph(self.history, "temp")
+      for _, k in ipairs({ "extract", "supply", "outdoor", "exhaust" }) do t:expect(four:find(NL.t(k), 1, true), "graph shows " .. k) end
       for _, minutes in ipairs({ 1, 3, 10, 24, 50, 119, 121, 200, 400, 800, 1200, 1439 }) do -- at every age the lines fill the card
         local list = {}
         for i = minutes, 0, -1 do list[#list + 1] = { now - i * 60, 21, 20, 5, 40, 600 } end
@@ -76,7 +79,7 @@ function QuickApp:onInit()
           t:assert_eq(NL.modelFor({ gateway = 1040, controller = 1, variant = 1 }), nil, "unknown unit is refused")
           self:uiLeave()
           t:assert_eq({ self.page, next(self.childDevices), self.demo }, { "search", nil, nil }, "demo left without traces")
-          page.result(t) t:finish()
+          page.result(t, 14) t:finish()
         end, 6000)
       end, 6000)
     end, 3000)

@@ -30,7 +30,7 @@ local T = {
   outdoor = "Outdoor|Ude|Ute|Ute|Außen|Zewnątrz", supply = "Supply|Tilluft|Tilluft|Tilluft|Zuluft|Nawiew", extract = "Extract|Fraluft|Frånluft|Avtrekk|Abluft|Wywiew", exhaust = "Exhaust|Afkast|Avluft|Avkast|Fortluft|Wyrzut", room = "Room|Rum|Rum|Rom|Raum|Pokój",
   humidity = "Humidity|Luftfugtighed|Luftfuktighet|Luftfuktighet|Luftfeuchte|Wilgotność", co2 = "CO₂|CO₂|CO₂|CO₂|CO₂|CO₂", recovery = "heat recovery|varmegenvinding|värmeåtervinning|varmegjenvinning|Wärmerückgewinnung|odzysk ciepła", bypass_open = "bypass open|bypass åben|bypass öppen|bypass åpen|Bypass offen|bypass otwarty",
   filter = "Filter|Filter|Filter|Filter|Filter|Filtr",
-  graph = "Show|Vis|Visa|Vis|Anzeigen|Pokaż", temperatures = "Temperatures|Temperaturer|Temperaturer|Temperaturer|Temperaturen|Temperatury", last = "Last {1} hours|Seneste {1} timer|Senaste {1} timmarna|Siste {1} timer|Letzte {1} Stunden|Ostatnie {1} godz.",
+  confirm_short = "Confirm?|Bekræft?|Bekräfta?|Bekreft?|Bestätigen?|Potwierdź?", g_temp = "Temp.|Temp.|Temp.|Temp.|Temp.|Temp.", g_humidity = "Humid.|Fugt|Fukt|Fukt|Feuchte|Wilg.", g_co2 = "CO₂|CO₂|CO₂|CO₂|CO₂|CO₂", temperatures = "Temperatures|Temperaturer|Temperaturer|Temperaturer|Temperaturen|Temperatury", last = "Last {1} hours|Seneste {1} timer|Senaste {1} timmarna|Siste {1} timer|Letzte {1} Stunden|Ostatnie {1} godz.",
   last_min = "Last {1} min|Seneste {1} min|Senaste {1} min|Siste {1} min|Letzte {1} Min.|Ostatnie {1} min",
   graph_wait = "No measurements yet|Ingen målinger endnu|Inga mätningar ännu|Ingen målinger ennå|Noch keine Messwerte|Brak pomiarów",
   -- filter and alarms

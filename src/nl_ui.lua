@@ -1,22 +1,29 @@
 -- nl_ui.lua — draws the pages and handles buttons. Only changed values are sent to HC3.
 NL = NL or {}
+local LANGUAGES = { "lang_en", "lang_da", "lang_sv", "lang_no", "lang_de", "lang_pl" }
 local PAGES = {
-  search = { "language", "btnDemo" },
-  nogateway = { "language", "btnSearch", "btnDemo" },
-  email = { "language", "email", "btnConnect", "btnSearch", "btnDemo" },
+  search = { "btnDemo" },
+  nogateway = { "btnSearch", "btnDemo" },
+  email = { "email", "btnConnect", "btnSearch", "btnDemo" },
   connecting = { "btnBack" },
   tabs = { "tabHome", "tabTrend", "tabCare", "tabSetup" },
-  home = { "level1", "level2", "level3", "level4", "btnBoost", "tempDown", "tempUp", "mode" },
-  trend = { "graph" },
-  care = { "interval", "btnFilter", "btnClear" },
-  setup = { "language", "devices", "boostLen", "btnReheat", "btnEvents", "btnLeave", "info" }
+  home = { "level_1", "level_2", "level_3", "level_4", "mode", "btnBoost", "tempDown", "tempUp" },
+  trend = { "card", "graph_temp", "graph_humidity", "graph_co2" },
+  care = { "card", "filter_30", "filter_90", "filter_180", "filter_360", "btnFilter", "btnClear" },
+  setup = { "boost_15", "boost_30", "boost_60", "boost_120", "language", "btnEvents", "btnReheat", "btnLeave", "devices", "info" }
 }
--- Pages share a few rows ("slots") to keep the layout short. Control -> slot; what is not listed has its own row.
-local SLOT = { level1 = "b1", level2 = "b2", level3 = "b3", level4 = "b4", mode = "sel1", graph = "sel1", interval = "sel1", email = "sel1", boostLen = "sel2", gateway = "sel3", devices = "multi",
-  btnConnect = "big", btnBoost = "big", btnFilter = "big", btnBack = "big", btnSearch = "r1", tempDown = "r1", btnReheat = "r1", btnClear = "r1", btnDemo = "r2", tempUp = "r2", btnEvents = "r2", btnLeave = "last" }
-local ROWS = { { "tabHome", "tabTrend", "tabCare", "tabSetup" }, { "card" }, { "b1", "b2", "b3", "b4" }, { "sel1" }, { "big" }, { "r1", "r2" }, { "sel2" }, { "sel3" }, { "multi" }, { "last" }, { "info" } }
-function QuickApp:slot(id) if id == "language" then return self.page == "main" and "sel1" or "sel2" end return SLOT[id] or id end
-local BOOST = { "15", "30", "60", "120", "240" }
+-- Pages share the same rows ("slots"), so there are no empty rows between the controls. Control -> slot; what is not listed has its own row.
+local SLOT = { lang_en = "tabHome", lang_da = "tabTrend", lang_sv = "tabCare", lang_no = "tabSetup", lang_de = "b1", lang_pl = "b2",
+  level_1 = "b1", level_2 = "b2", level_3 = "b3", level_4 = "b4", graph_temp = "b1", graph_humidity = "b2", graph_co2 = "b3",
+  filter_30 = "b1", filter_90 = "b2", filter_180 = "b3", filter_360 = "b4", boost_15 = "b1", boost_30 = "b2", boost_60 = "b3", boost_120 = "b4",
+  mode = "sel1", email = "sel1", language = "sel1", btnConnect = "big", btnBoost = "big", btnFilter = "big", btnBack = "big", btnLeave = "big",
+  btnSearch = "r1", tempDown = "r1", btnReheat = "r1", btnClear = "r1", btnDemo = "r2", tempUp = "r2", btnEvents = "r2", devices = "multi", gateway = "sel2" }
+local ELEMENTS = { "tabHome", "tabTrend", "tabCare", "tabSetup", "card", "b1", "b2", "b3", "b4", "sel1", "big", "r1", "r2", "multi", "sel2", "info" }
+function QuickApp:slot(id)
+  if id == "btnDemo" and self.page == "search" then return "big" end
+  if self.page == "nogateway" then if id == "btnSearch" then return "big" elseif id == "btnDemo" then return "r1" end end
+  return SLOT[id] or id
+end
 
 function QuickApp:say(text, bad)
   self:message((bad and text ~= "" and "⚠️ " or "") .. text)
@@ -48,7 +55,9 @@ function QuickApp:render()
   local t, show = NL.t, {}
   local function add(p) for _, id in ipairs(PAGES[p]) do show[id] = true end end
   if self.page == "main" and self.unit then add("tabs") add(self.tab) else add(PAGES[self.page] and self.page or "search") end
-  if show.language then self:select("language", "🌐 " .. t("language"), opts(NL.LANGS), NL.lang) end
+  if self.page ~= "main" then
+    for i, id in ipairs(LANGUAGES) do show[id] = true self:put(id, "text", NL.LANGS[i][2]) self:mark(id, NL.LANGS[i][1] == NL.lang) end
+  end
   if show.btnDemo then self:put("btnDemo", "text", "▶️ " .. t("demo")) end
   if show.btnSearch then self:put("btnSearch", "text", "🔍 " .. t("again")) end
   if self.page == "search" then self:put("hero", "text", NL.art.steps(1, t("searching"), t("searching_sub"), true))
@@ -70,7 +79,7 @@ function QuickApp:render()
   elseif self.unit then self:renderMain(show, t) end
   self.active = {} -- slot -> the control it is right now
   for id, on in pairs(show) do if on then self.active[self:slot(id)] = id end end
-  self:showPage(ROWS, self.active)
+  self:showPage(ELEMENTS, self.active)
 end
 
 function QuickApp:renderMain(show, t)
@@ -79,7 +88,7 @@ function QuickApp:renderMain(show, t)
   self:put("hero", "text", NL.art.hero(s, { name = "Nilan " .. m.name, sub = sub, warn = warn, pending = self.pending, demo = self.demo, offline = not self.online }))
   for _, p in ipairs({ { "tabHome", "home" }, { "tabTrend", "trend" }, { "tabCare", "care" }, { "tabSetup", "setup" } }) do self:put(p[1], "text", t("tab_" .. p[2])) self:mark(p[1], self.tab == p[2]) end
   if self.tab == "home" then
-    for i = 1, 4 do self:put("level" .. i, "text", t("step", i)) self:mark("level" .. i, s.level == i) end
+    for i = 1, 4 do self:put("level_" .. i, "text", t("step", i)) self:mark("level_" .. i, s.level == i) end
     self:put("btnBoost", "text", "💨 " .. (self.boost and t("boost_stop", self:boostLeft()) or t("boost", self.boostMinutes)))
     self:put("tempDown", "text", "➖ " .. t("target"))
     self:put("tempUp", "text", "➕ " .. t("target"))
@@ -89,21 +98,16 @@ function QuickApp:renderMain(show, t)
       self:select("mode", "⚙️ " .. t("mode"), opts(o), s.mode)
     else show.mode = nil end
   elseif self.tab == "trend" then
-    show.card = true
     self:put("card", "text", NL.art.graph(self.history, self.graph))
-    local o = { { "temp", t("graph") .. ": " .. t("temperatures") }, { "humidity", t("graph") .. ": " .. t("humidity") } }
-    if s.co2 then o[3] = { "co2", t("graph") .. ": " .. t("co2") } end
-    self:select("graph", "📈 " .. t("graph"), opts(o), self.graph)
+    for _, k in ipairs({ "temp", "humidity", "co2" }) do self:put("graph_" .. k, "text", t("g_" .. k)) self:mark("graph_" .. k, self.graph == k) end
+    if not s.co2 then show.graph_co2 = nil end
   elseif self.tab == "care" then
-    show.card = true
     self:put("card", "text", NL.art.care(s, m))
-    if m.filterChoice then
-      local o = {}
-      for i, d in ipairs(NL.FILTER) do o[i] = { d, t("filter_every") .. " " .. d .. " " .. t("days") } end
-      self:select("interval", "📅 " .. t("filter_every"), opts(o), NL.FILTER[s.filterType] or "")
-    else show.interval = nil end
+    for i, d in ipairs(NL.FILTER) do
+      if m.filterChoice then self:put("filter_" .. d, "text", d) self:mark("filter_" .. d, s.filterType == i) else show["filter_" .. d] = nil end
+    end
     self:put("btnFilter", "text", "✅ " .. t(self.confirm == "filter" and "confirm" or "filter_done"))
-    self:put("btnClear", "text", "🔕 " .. t(self.confirm == "clear" and "confirm" or "clear_alarm"))
+    self:put("btnClear", "text", "🔕 " .. t(self.confirm == "clear" and "confirm_short" or "clear_alarm"))
     show.btnClear = s.problem and not m.alarmBits
   else
     local o, sel = {}, {}
@@ -111,9 +115,8 @@ function QuickApp:renderMain(show, t)
     self:put("devices", "text", "📱 " .. t("devices"))
     self:put("devices", "options", opts(o))
     self:put("devices", "selectedItems", json.util.InitArray(sel))
-    local b = {}
-    for i, k in ipairs(BOOST) do b[i] = { k, t("boost_len") .. ": " .. k .. " " .. t("minutes") } end
-    self:select("boostLen", "💨 " .. t("boost_len"), opts(b), self.boostMinutes)
+    for _, k in ipairs({ 15, 30, 60, 120 }) do self:put("boost_" .. k, "text", "💨 " .. k) self:mark("boost_" .. k, self.boostMinutes == k) end
+    self:select("language", "🌐 " .. t("language"), opts(NL.LANGS), NL.lang)
     if s.reheat == nil then show.btnReheat = nil else self:put("btnReheat", "text", "♨️ " .. t(s.reheat and "reheat_on" or "reheat_off")) end
     self:put("btnEvents", "text", "⚡ " .. t(self.events and "ev_on" or "ev_off"))
     self:put("btnLeave", "text", "🚪 " .. t(self.confirm == "leave" and "confirm" or self.demo and "demo_exit" or "disconnect"))
@@ -140,11 +143,15 @@ function QuickApp:twoTaps(what, fn)
   fn()
 end
 -- All shared rows end here: find the control the row is showing and call its handler
-local HANDLER = { language = "uiLanguage", email = "uiEmail", gateway = "uiGateway", mode = "uiMode", graph = "uiGraph", interval = "uiInterval", boostLen = "uiBoostLen", devices = "uiDevices", level1 = "uiLevel", level2 = "uiLevel", level3 = "uiLevel", level4 = "uiLevel", btnBoost = "uiBoost", tempDown = "uiTemp", tempUp = "uiTemp",
+local HANDLER = { language = "uiLanguage", email = "uiEmail", gateway = "uiGateway", mode = "uiMode", devices = "uiDevices", btnBoost = "uiBoost", tempDown = "uiTemp", tempUp = "uiTemp",
   btnConnect = "uiConnect", btnBack = "uiBack", btnSearch = "uiSearch", btnDemo = "uiDemo", btnFilter = "uiFilter", btnClear = "uiClear", btnReheat = "uiReheat", btnEvents = "uiEvents", btnLeave = "uiLeave" }
+local CHOICE = { lang = "uiLanguage", level = "uiLevel", graph = "uiGraph", filter = "uiInterval", boost = "uiBoostLen" } -- "graph_co2" calls uiGraph with "co2"
 function QuickApp:uiPress(e)
   local id = (self.active or {})[e.elementName]
-  if id and HANDLER[id] then self[HANDLER[id]](self, { elementName = id, values = e.values }) end
+  if not id then return end
+  local kind, value = id:match("^(%l+)_(%w+)$")
+  if kind then self:remark(e.elementName) return self[CHOICE[kind]](self, { elementName = id, values = { value } }) end
+  if HANDLER[id] then self[HANDLER[id]](self, { elementName = id, values = e.values }) end
 end
 function QuickApp:uiLanguage(e)
   NL.lang = NL.langFrom(one(e))
@@ -152,8 +159,10 @@ function QuickApp:uiLanguage(e)
   self:say(self.page == "email" and NL.t(self.bad or "email_hint") or self.page == "nogateway" and NL.t("notfound_hint") or "", self.page == "email" and self.bad ~= nil)
   self:render()
 end
-function QuickApp:uiTab(e) self.tab = ({ tabHome = "home", tabTrend = "trend", tabCare = "care", tabSetup = "setup" })[e.elementName] or "home" self.confirm = nil self:remark("tabHome", "tabTrend", "tabCare", "tabSetup") self:render() end
-function QuickApp:uiLevel(e) self:remark("b1", "b2", "b3", "b4") self:setLevel(tostring(e.elementName):match("%d")) end
+function QuickApp:uiTab(e)
+  if self.page ~= "main" then return self:uiPress(e) end -- the tab row shows languages until the unit is connected
+  self.tab = ({ tabHome = "home", tabTrend = "trend", tabCare = "care", tabSetup = "setup" })[e.elementName] or "home" self.confirm = nil self:remark("tabHome", "tabTrend", "tabCare", "tabSetup") self:render() end
+function QuickApp:uiLevel(e) self:setLevel(one(e)) end
 function QuickApp:uiBoost() if self.boost then self:stopBoost() else self:startBoost() end end
 -- Several quick taps become one command
 function QuickApp:uiTemp(e)

@@ -23,21 +23,19 @@
 --%%file:src/nl_view.lua,nl_view
 --%%file:src/nl_ui.lua,nl_ui
 --%%u:{label="hero",text="Nilan"}
---%%u:{{switch="tabHome",text="Control",value="false",visible=false,onReleased="uiTab"},{switch="tabTrend",text="Graph",value="false",visible=false,onReleased="uiTab"},{switch="tabCare",text="Filter",value="false",visible=false,onReleased="uiTab"},{switch="tabSetup",text="Settings",value="false",visible=false,onReleased="uiTab"}}
+--%%u:{{switch="tabHome",text="Control",value="false",visible=false,onReleased="uiTab"},{switch="tabTrend",text="Graph",value="false",visible=false,onReleased="uiTab"},{switch="tabCare",text="Filter",value="false",visible=false,onReleased="uiTab"},{switch="tabSetup",text="Setup",value="false",visible=false,onReleased="uiTab"}}
 --%%u:{label="card",text=" ",visible=false}
 --%%u:{{switch="b1",text="1",value="false",visible=false,onReleased="uiPress"},{switch="b2",text="2",value="false",visible=false,onReleased="uiPress"},{switch="b3",text="3",value="false",visible=false,onReleased="uiPress"},{switch="b4",text="4",value="false",visible=false,onReleased="uiPress"}}
 --%%u:{select="sel1",text="Choose",visible=false,onToggled="uiPress",options={}}
 --%%u:{button="big",text="OK",visible=false,onReleased="uiPress"}
 --%%u:{{button="r1",text="-",visible=false,onReleased="uiPress"},{button="r2",text="+",visible=false,onReleased="uiPress"}}
---%%u:{select="sel2",text="Choose",visible=false,onToggled="uiPress",options={}}
---%%u:{select="sel3",text="Choose",visible=false,onToggled="uiPress",options={}}
 --%%u:{multi="multi",text="Devices",visible=false,onToggled="uiPress",options={}}
---%%u:{button="last",text="Change gateway",visible=false,onReleased="uiPress"}
+--%%u:{select="sel2",text="Choose",visible=false,onToggled="uiPress",options={}}
 --%%u:{label="msg",text=" ",visible=false}
 --%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the nl_* files.
-NL.VERSION = "1.0.3"
+NL.VERSION = "1.0.4"
 local POLL = 15 -- seconds. The gateway forgets a connection after about 20 s of silence, so this also keeps it open.
 
 local function defaults() local w = {} for _, c in ipairs(NL.CHILDREN) do if c.on then w[c.key] = true end end return w end

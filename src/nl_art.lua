@@ -114,13 +114,15 @@ function A.care(s, model)
     local col = a.kind == "alarm" and "#f87171" or a.kind == "filter" and "#fbbf24" or "#94a3b8"
     b = b .. string.format('<circle cx="43" cy="%d" r="12" fill="%s"/>', y - 6, col) .. txt(43, y, 15, "#0b1220", "!", { b = true, a = "middle" }) .. txt(66, y, 18, WHITE, NL.alarmText(model, a.code), { w = 470 }) .. txt(608, y, 15, GREY, a.code, { a = "end" })
   end
-  return img(frame(168 + 34 * math.max(1, math.min(3, #list)), b))
+  local h = 168 + 34 * math.max(1, math.min(3, #list))
+  if model.filterChoice then b = b .. rect(32, h - 2, 576, 2, 1, LINE) .. txt(320, h + 30, 18, GREY, t("filter_every") .. " (" .. t("days") .. "):", { a = "middle" }) h = h + 44 end -- heading for the buttons below the card
+  return img(frame(h, b))
 end
 
--- what: "temp" | "humidity" | "co2". h: list of { time, extract, supply, outdoor, humidity, co2 }
+-- what: "temp" | "humidity" | "co2". h: list of { time, extract, supply, outdoor, humidity, co2, exhaust }
 function A.graph(h, what)
   local t, num = NL.t, NL.num
-  local series = what == "humidity" and { { 5, "humidity", "#38bdf8" } } or what == "co2" and { { 6, "co2", "#a78bfa" } } or { { 2, "extract", "#fbbf24" }, { 3, "supply", "#2dd4bf" }, { 4, "outdoor", "#60a5fa" } }
+  local series = what == "humidity" and { { 5, "humidity", "#38bdf8" } } or what == "co2" and { { 6, "co2", "#a78bfa" } } or { { 2, "extract", "#fbbf24" }, { 3, "supply", "#2dd4bf" }, { 4, "outdoor", "#60a5fa" }, { 7, "exhaust", "#f472b6" } }
   local unit = what == "humidity" and "%" or what == "co2" and " ppm" or "°"
   local b = txt(32, 46, 22, WHITE, t(what == "humidity" and "humidity" or what == "co2" and "co2" or "temperatures"), { b = true }) .. ""
   local lo, hi, n
