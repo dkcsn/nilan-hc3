@@ -11,40 +11,17 @@ local PAGES = {
   care = { "interval", "btnFilter", "btnClear" },
   setup = { "language", "devices", "boostLen", "btnReheat", "btnEvents", "btnLeave", "info" }
 }
--- Hiding an element on HC3 leaves the empty frame around its row. build.sh therefore names the frames "row_<first element>", and render() hides those too.
 -- Pages share a few rows ("slots") to keep the layout short. Control -> slot; what is not listed has its own row.
 local SLOT = { level1 = "b1", level2 = "b2", level3 = "b3", level4 = "b4", mode = "sel1", graph = "sel1", interval = "sel1", email = "sel1", boostLen = "sel2", gateway = "sel3", devices = "multi",
   btnConnect = "big", btnBoost = "big", btnFilter = "big", btnBack = "big", btnSearch = "r1", tempDown = "r1", btnReheat = "r1", btnClear = "r1", btnDemo = "r2", tempUp = "r2", btnEvents = "r2", btnLeave = "last" }
-local ROWS = { "tabHome", "tabTrend", "tabCare", "tabSetup", "card", "b1", "b2", "b3", "b4", "sel1", "big", "r1", "r2", "sel2", "sel3", "multi", "last", "info" }
-local FRAME = { tabTrend = "tabHome", tabCare = "tabHome", tabSetup = "tabHome", b2 = "b1", b3 = "b1", b4 = "b1", r2 = "r1" }
+local ROWS = { { "tabHome", "tabTrend", "tabCare", "tabSetup" }, { "card" }, { "b1", "b2", "b3", "b4" }, { "sel1" }, { "big" }, { "r1", "r2" }, { "sel2" }, { "sel3" }, { "multi" }, { "last" }, { "info" } }
 function QuickApp:slot(id) if id == "language" then return self.page == "main" and "sel1" or "sel2" end return SLOT[id] or id end
 local BOOST = { "15", "30", "60", "120", "240" }
 
-local function same(a, b)
-  if type(a) ~= "table" or type(b) ~= "table" then return a == b end
-  return json.encode(a) == json.encode(b)
-end
-function QuickApp:put(id, prop, v)
-  self.view = self.view or {}
-  id = self:slot(id)
-  local k = id .. "." .. prop
-  if self.view[k] ~= nil and same(self.view[k], v) then return end
-  self.view[k] = v
-  self:updateView(id, prop, v)
-end
--- The chosen button gets another colour; its text and size stay the same. HC3 shows "color" as the button's background.
--- This tone is readable with the dark text of the light theme and the light text of the dark theme.
-local CHOSEN = "#0f8a7e"
-function QuickApp:mark(id, on) self:put(id, "color", on and CHOSEN or "") end
 function QuickApp:say(text, bad)
-  local function line(v)
-    self:put("msg", "text", v == "" and " " or v)
-    self:put("msg", "visible", v ~= "")
-    self:put("row_msg", "visible", v ~= "")
-  end
-  line((bad and text ~= "" and "⚠️ " or "") .. text)
+  self:message((bad and text ~= "" and "⚠️ " or "") .. text)
   if self.sayTimer then clearTimeout(self.sayTimer) self.sayTimer = nil end
-  if text ~= "" and not bad and self.page == "main" then self.sayTimer = setTimeout(function() self.sayTimer = nil line("") end, 8000) end
+  if text ~= "" and not bad and self.page == "main" then self.sayTimer = setTimeout(function() self.sayTimer = nil self:message("") end, 8000) end
 end
 local function opts(list) local o = {} for i, v in ipairs(list) do o[i] = { type = "option", text = v[2], value = v[1] } end return json.util.InitArray(o) end
 function QuickApp:select(id, label, options, value)
@@ -93,13 +70,7 @@ function QuickApp:render()
   elseif self.unit then self:renderMain(show, t) end
   self.active = {} -- slot -> the control it is right now
   for id, on in pairs(show) do if on then self.active[self:slot(id)] = id end end
-  local frames = {}
-  for _, row in ipairs(ROWS) do
-    local on = self.active[row] ~= nil
-    self:put(row, "visible", on)
-    frames[FRAME[row] or row] = frames[FRAME[row] or row] or on
-  end
-  for first, on in pairs(frames) do self:put("row_" .. first, "visible", on) end
+  self:showPage(ROWS, self.active)
 end
 
 function QuickApp:renderMain(show, t)
@@ -108,7 +79,7 @@ function QuickApp:renderMain(show, t)
   self:put("hero", "text", NL.art.hero(s, { name = "Nilan " .. m.name, sub = sub, warn = warn, pending = self.pending, demo = self.demo, offline = not self.online }))
   for _, p in ipairs({ { "tabHome", "home" }, { "tabTrend", "trend" }, { "tabCare", "care" }, { "tabSetup", "setup" } }) do self:put(p[1], "text", t("tab_" .. p[2])) self:mark(p[1], self.tab == p[2]) end
   if self.tab == "home" then
-    for i = 1, 4 do self:put("level" .. i, "text", t("step", i)) self:mark("level" .. i, s.level == i and not self.boost) end
+    for i = 1, 4 do self:put("level" .. i, "text", t("step", i)) self:mark("level" .. i, s.level == i) end
     self:put("btnBoost", "text", "💨 " .. (self.boost and t("boost_stop", self:boostLeft()) or t("boost", self.boostMinutes)))
     self:put("tempDown", "text", "➖ " .. t("target"))
     self:put("tempUp", "text", "➕ " .. t("target"))
@@ -181,8 +152,8 @@ function QuickApp:uiLanguage(e)
   self:say(self.page == "email" and NL.t(self.bad or "email_hint") or self.page == "nogateway" and NL.t("notfound_hint") or "", self.page == "email" and self.bad ~= nil)
   self:render()
 end
-function QuickApp:uiTab(e) self.tab = ({ tabHome = "home", tabTrend = "trend", tabCare = "care", tabSetup = "setup" })[e.elementName] or "home" self.confirm = nil self:render() end
-function QuickApp:uiLevel(e) self:setLevel(tostring(e.elementName):match("%d")) end
+function QuickApp:uiTab(e) self.tab = ({ tabHome = "home", tabTrend = "trend", tabCare = "care", tabSetup = "setup" })[e.elementName] or "home" self.confirm = nil self:remark("tabHome", "tabTrend", "tabCare", "tabSetup") self:render() end
+function QuickApp:uiLevel(e) self:remark("b1", "b2", "b3", "b4") self:setLevel(tostring(e.elementName):match("%d")) end
 function QuickApp:uiBoost() if self.boost then self:stopBoost() else self:startBoost() end end
 -- Several quick taps become one command
 function QuickApp:uiTemp(e)

@@ -19,7 +19,7 @@ local T = {
   connecting = "Connecting|Forbinder|Ansluter|Kobler til|Verbinden|Łączenie", connecting_sub = "Contacting the gateway…|Kontakter gatewayen…|Kontaktar gatewayen…|Kontakter gatewayen…|Gateway wird kontaktiert…|Łączenie z bramką…",
   connected = "Connected to {1}.|Forbundet til {1}.|Ansluten till {1}.|Koblet til {1}.|Verbunden mit {1}.|Połączono z {1}.",
   -- pages and controls
-  tab_home = "Control|Styring|Styrning|Styring|Steuerung|Sterowanie", tab_trend = "Graph|Graf|Graf|Graf|Verlauf|Wykres", tab_care = "Filter|Filter|Filter|Filter|Filter|Filtr", tab_setup = "Settings|Opsætning|Inställningar|Oppsett|Optionen|Ustawienia",
+  tab_home = "Control|Styring|Styrning|Styring|Steuern|Steruj", tab_trend = "Graph|Graf|Graf|Graf|Verlauf|Wykres", tab_care = "Filter|Filter|Filter|Filter|Filter|Filtr", tab_setup = "Setup|Opsæt|Ställ in|Oppsett|Setup|Opcje",
   step = "Fan {1}|Trin {1}|Steg {1}|Trinn {1}|Stufe {1}|Bieg {1}",
   level = "Fan level|Ventilation|Fläktnivå|Viftetrinn|Lüfterstufe|Bieg", target = "Temperature|Temperatur|Temperatur|Temperatur|Temperatur|Temperatura", wanted = "Target|Ønsket|Önskad|Ønsket|Soll|Zadana",
   boost = "Boost {1} min|Boost {1} min|Forcera {1} min|Boost {1} min|Stoßlüften {1} Min.|Turbo {1} min", boost_stop = "Stop boost ({1} min left)|Stop boost ({1} min tilbage)|Stoppa forcering ({1} min kvar)|Stopp boost ({1} min igjen)|Stoßlüften beenden (noch {1} Min.)|Wyłącz turbo (zostało {1} min)",

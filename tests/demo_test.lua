@@ -23,8 +23,8 @@ function QuickApp:onInit()
       for _, tab in ipairs({ "tabTrend", "tabCare", "tabSetup", "tabHome" }) do for _, l in ipairs(NL.LANGS) do NL.lang = l[1] self:uiTab({ elementName = tab }) end end
       NL.lang = "da"
       self:uiTab({ elementName = "tabHome" })
-      t:expect(view("tabHome", "color") ~= "" and view("tabCare", "color") == "", "only the open tab is coloured")
-      t:expect(view("level2", "color") ~= "" and view("level3", "color") == "", "only the chosen level is coloured")
+      t:expect(view("tabHome", "value") == "true" and view("tabCare", "value") == "false", "only the open tab is marked")
+      t:expect(view("level2", "value") == "true" and view("level3", "value") == "false", "only the chosen level is marked")
       t:assert_eq({ view("tabHome", "text"), view("level2", "text") }, { NL.t("tab_home"), NL.t("step", 2) }, "button text does not change")
       for _, g in ipairs({ "humidity", "co2", "temp" }) do t:expect(#NL.art.graph(self.history, g) > 1500, "graph " .. g) end
       local m = {} -- three days, one change per 15 s
@@ -76,7 +76,7 @@ function QuickApp:onInit()
           t:assert_eq(NL.modelFor({ gateway = 1040, controller = 1, variant = 1 }), nil, "unknown unit is refused")
           self:uiLeave()
           t:assert_eq({ self.page, next(self.childDevices), self.demo }, { "search", nil, nil }, "demo left without traces")
-          t:finish()
+          page.result(t) t:finish()
         end, 6000)
       end, 6000)
     end, 3000)

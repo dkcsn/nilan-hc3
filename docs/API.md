@@ -6,14 +6,14 @@ Call the methods from scenes and QuickApps:
 fibaro.call(ID, "method", ...)
 ```
 
-`ID` is shown at the bottom of the **Settings** tab.
+`ID` is shown at the bottom of the **Setup** tab.
 
 ## Methods
 
 | Method | Argument | Notes |
 |---|---|---|
 | `setLevel` | 1-4 | Fan level. `0` stops the ventilation. Ends a boost |
-| `startBoost` | minutes | Level 4, then back to the level before. 1-1440, optional: the time chosen under Settings |
+| `startBoost` | minutes | Level 4, then back to the level before. 1-1440, optional: the time chosen under Setup |
 | `stopBoost` | | Back to the level before the boost |
 | `setTemperature` | 5-30 | Target temperature in steps of 0.5 |
 | `setMode` | `auto`, `heat`, `cool` | Not on all models |
@@ -33,7 +33,7 @@ The QuickApp variable `state` always holds the current state as JSON:
 
 ```json
 {
-  "version": "1.0.2", "connected": true, "demo": false,
+  "version": "1.0.3", "connected": true, "demo": false,
   "model": "Comfort", "controller": "CTS602", "activity": "heat",
   "level": 4, "levelActual": 2, "reason": "dry", "boost": true, "boostUntil": 1798812000,
   "mode": "auto", "target": 21.5, "reheat": true,
@@ -77,4 +77,4 @@ Subscriptions survive restarts. Stop with `fibaro.call(ID, "unsubscribe", self.i
 
 ### For scenes
 
-Custom events: `Nilan_filter`, `Nilan_alarm`, `Nilan_alarm_cleared`, `Nilan_offline`, `Nilan_online`, `Nilan_boost_started`, `Nilan_boost_ended`. They can be switched off under **Settings**, and are not sent in demo mode.
+Custom events: `Nilan_filter`, `Nilan_alarm`, `Nilan_alarm_cleared`, `Nilan_offline`, `Nilan_online`, `Nilan_boost_started`, `Nilan_boost_ended`. They can be switched off under **Setup**, and are not sent in demo mode.

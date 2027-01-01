@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 - 2027-01-01
+
+- Fixed: on the HC3 web page, a shared row could show the contents of the page before, such as a missing graph or "Clear alarm" instead of "Temperature". HC3 does not update hidden elements, so rows are now opened before their contents are sent
+- The open tab and the chosen fan level are now filled when chosen, drawn by HC3 itself. The colour used in the version before was not shown on the web page
+- Shorter tab names, so they are not cut off
+
 ## 1.0.2 - 2027-01-01
 
 - The graph starts at the first measurement, so the lines always fill the card. Before, a new graph was squeezed into the right edge

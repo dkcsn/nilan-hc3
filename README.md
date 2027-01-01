@@ -27,7 +27,7 @@ A QuickApp that brings Nilan ventilation units to Fibaro Home Center 3 (and Yubi
 
 You need a Home Center 3 and a Nilan gateway on the same network, already set up in the Nilan app.
 
-1. Download `Nilan-HC3-v1.0.2.fqa` from [Releases](../../releases/latest).
+1. Download `Nilan-HC3-v1.0.3.fqa` from [Releases](../../releases/latest).
 2. In the HC3 web interface, open **Settings → Devices → Add device → Other device → Upload file** and choose the file.
 3. Open the new *Nilan* device. It searches for the gateway by itself, first with a broadcast and then through the devices HC3 knows on the network (ARP).
 4. Choose the e-mail address you use in the Nilan app and press **Connect**. The list contains the addresses of your HC3 users. If yours is missing, enter it in the QuickApp variable `email` and save. Capital letters matter.
@@ -49,7 +49,7 @@ No gateway? Press **Try the demo**.
 
 ## Child devices
 
-Choose which ones you want under **Settings**. Only what your unit has is offered.
+Choose which ones you want under **Setup**. Only what your unit has is offered.
 
 | Device | Type | Value |
 |---|---|---|
@@ -132,6 +132,7 @@ tests/run.sh                          # run the tests
 | `src/nl_models.lua` | Where each value lives, per controller |
 | `src/nl_unit.lua` | Reading, derived values, writing with a check |
 | `src/nl_onboarding.lua` | Setup guide |
+| `src/nl_view.lua` | Sends pages to HC3 in the right order |
 | `src/nl_ui.lua`, `src/nl_art.lua`, `src/nl_logo.lua` | Pages, SVG cards, logo |
 | `src/nl_history.lua` | Measurements for the graph |
 | `src/nl_i18n.lua` | Translations |
