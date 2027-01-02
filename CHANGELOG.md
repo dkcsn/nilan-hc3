@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2027-01-02
+
+- Fixed: after one short drop the warning "The gateway does not answer. Trying again in 20 seconds." stayed on the page, although the connection was back and the values were updated
+
 ## 1.0.4 - 2027-01-01
 
 - Fixed: the graph and several settings never appeared on the HC3 web page unless their tab was already open when the page was loaded. The web page never shows a row that was hidden at that time, so rows are now always there and only their contents change. Checked on a real HC3

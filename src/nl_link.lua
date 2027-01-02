@@ -109,9 +109,8 @@ function L:lost(why)
   for _, r in ipairs(q) do r.cb(nil, why) end
   if self.closed then return end
   local wait = why ~= "e_email" and math.min(300, 20 * self.fails) or nil
+  if wait then self.timer = setTimeout(function() self.timer = nil if not self.closed then self:open() self:connect() end end, wait * 1000) end -- planned first: nothing in down() can stop the next attempt
   self.on.down(why, wait, self.fails)
-  if self.closed or not wait then return end
-  self.timer = setTimeout(function() self.timer = nil if not self.closed then self:open() self:connect() end end, wait * 1000)
 end
 
 -- Requests -------------------------------------------------------------------

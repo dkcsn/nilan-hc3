@@ -101,6 +101,12 @@ function QuickApp:onInit()
                                       wait(function() return self.online and self.link.fails == 0 end, "recovers from slow answers", function()
                                         events = {}
                                         F.silent = true
+                                        wait(function() return view("msg", "text"):find("does not answer", 1, true) end, "one short drop is shown", function()
+                                        F.silent = false
+                                        wait(function() return self.online and self.link.fails == 0 end, "connects again by itself", function()
+                                        after(2, function()
+                                        t:assert_eq({ view("msg", "text"):find("does not answer", 1, true), events.offline }, {}, "the warning is gone after a short drop")
+                                        F.silent = true
                                         wait(function() return events.offline == 1 end, "offline event", function()
                                           t:assert_eq({ self.online, child("extract").properties.dead }, { false, true }, "children marked dead")
                                           self:setLevel(3)
@@ -141,6 +147,7 @@ function QuickApp:onInit()
                                                       t:assert_eq(self.childMap.fan, fan, "leaving the demo keeps the real devices")
                                                       t:finish()
                                                     end)
+                                                    end) end) end)
                                                   end)
                                                 end)
                                               end)

@@ -33,7 +33,7 @@ The QuickApp variable `state` always holds the current state as JSON:
 
 ```json
 {
-  "version": "1.0.4", "connected": true, "demo": false,
+  "version": "1.0.5", "connected": true, "demo": false,
   "model": "Comfort", "controller": "CTS602", "activity": "heat",
   "level": 4, "levelActual": 2, "reason": "dry", "boost": true, "boostUntil": 1798812000,
   "mode": "auto", "target": 21.5, "reheat": true,

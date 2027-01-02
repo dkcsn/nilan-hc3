@@ -35,7 +35,7 @@
 --%%u:{label="info",text=" ",visible=false}
 
 -- main.lua — start-up and wiring. The work is done in the nl_* files.
-NL.VERSION = "1.0.4"
+NL.VERSION = "1.0.5"
 local POLL = 15 -- seconds. The gateway forgets a connection after about 20 s of silence, so this also keeps it open.
 
 local function defaults() local w = {} for _, c in ipairs(NL.CHILDREN) do if c.on then w[c.key] = true end end return w end
@@ -113,7 +113,8 @@ function QuickApp:onUp(id, works)
       if self.events and not self.demo then self:ensureEvents() end
       self:debug("connected:", model.name, "(" .. model.key .. ")")
     end
-    if back and self.wasOffline then self:say("") self:emit("online") end
+    if self.warned then self.warned = nil if back then self:say("") end end -- also after a single lost answer
+    if back and self.wasOffline then self:emit("online") end
     self.wasOffline = nil
     self:onChange()
   end)
@@ -129,6 +130,7 @@ function QuickApp:onDown(why, wait, fails, first)
   self.bad = why
   if was or fails == 1 then self:warning(NL.t(why)) end
   if self.unit and not self.wasOffline and fails >= 2 then self.wasOffline = true self:emit("offline") end -- a single lost answer is not an event
+  self.warned = true
   self:say(NL.t(why) .. (wait and " " .. NL.t("e_retry", wait) or ""), true)
   if self.unit then self:updateChildren() self:publish() end
   self:render()
